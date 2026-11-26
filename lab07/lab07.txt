@@ -1,0 +1,6 @@
+Zad 6
+Klasa lokalna może korzystać ze zmiennych z metody tylko wtedy, gdy ich wartość po utworzeniu nigdy się nie zmienia, gdy nadpisuję zmienną 
+wartością 10 przestaje ona być "efektywnie finalna" i kompilacja jest blokowana.
+
+Zad 10.
+Nie jest
