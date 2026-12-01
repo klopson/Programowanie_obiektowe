@@ -1,0 +1,110 @@
+1. najpierw odpala się konstruktor A, a potem B które dziedziczy z klasy A
+	A object = new B();
+	object.show
+
+
+2.show() pokazuje "B.show" ponieważ został stworzony obiekt posiadający metodę show() z klasy B która jest nadpisana
+
+
+public abstract class Employee {
+
+    private String name;
+
+    protected Employee(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public abstract double calculateSalary();
+}
+
+public class Manager extends Employee {
+
+    private double baseSalary;
+    private double bonus;
+
+    public Manager(
+            String name,
+            double baseSalary,
+            double bonus
+    ) {
+        super(name);
+
+        this.baseSalary = baseSalary;
+        this.bonus = bonus;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return this.baseSalary
+                + this.bonus;
+    }
+}
+Zad 13
+
+ 1. pole balance powinno być private zmaiast public ponieważ balans nie powinien być możliwy do zmiany nigdzie indziej niż w samej klasie, w metodzie deposit
+ 2. deposit nie powinien być statyczny ponieważ powinno się wykonywać deposit na konkretne konto a nie na do banku ogólnie, również powinno być 
+wiele posiadaczy kont a nie jeden konkretny posiadacz
+3.konstruktor powinien mieć this.balance i this.owner ponieważ java bez this używa cały czas parametru z nawiasu ponieważ mają te same nazwy, this używa zmiennej prosto z klasy
+5.public class Account {
+
+    private double balance;
+    private String owner;
+
+    public Account(String owner, double balance) {
+        this.owner = owner;
+        this.balance = balance;
+    }
+
+    public void deposit(double amount) {
+        balance += amount;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+}
+
+zad 14
+1.metoda identify w klasie Person nie powinna być final, ponieważ wtedy blokuje nadpisanie w klasie Student, 
+trzeba usunąć final	
+2.w konstruktorze Student brakuje jeszcze zmiennej name z Person, powinien zostać dodany w nawiasie 
+String name, i super(name) aby móc wpisać potrzebną nazwę studenta która jest wymagane z klasy person
+
+Zad 15
+1.abstrakcyjna metoda calculate salary i zmienna salary z konstruktorem
+2.powinna być abstrakcyjna żeby inne klasy podawały swoje metody obliczające określone salary
+
+Zad 17
+Zrobić pole prywatne engine w Car
+class Manager extends Employee
+prywatne pole typu PaymentMethod w order
+class Dog extends Animal
+Zrobić pole prywatne procesor w Computer
+
+Zad 18
+
+
+wyświetlanie: 
+20
+20
+30
+
+true
+false
+
+
+Zad 19
+wyniki:
+show Animal
+Dog
+
+kompilator rozstrzyga wywołanie show(animal)
+animal.sound() podlega dynamicznemu wiązaniu ponieważ zmienna animal jest przypisana do klasy Dog która rozszerza klasę Animal
