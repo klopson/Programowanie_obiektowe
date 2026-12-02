@@ -1,5 +1,7 @@
-class Bird {
+class  Bird {
 
-    public void fly() {
+
+    public void eat(){
+        System.out.println("eating");
     }
 }

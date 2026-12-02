@@ -83,7 +83,11 @@ public class Main {
     }
     public static void z9() {
         System.out.println("Zadanie 9");
-
+        Sparrow sparrow = new Sparrow();
+        sparrow.fly();
+        sparrow.eat();
+        Penguin penguin = new Penguin();
+        penguin.eat();
     }
 
     public static void z10() {
@@ -92,7 +96,9 @@ public class Main {
     }
     public static void z11() {
         System.out.println("Zadanie 11");
-
+        Car car = new Car();
+        Engine engine = new Engine();
+        car.start(engine);
 
     }
     public static void z12(){
