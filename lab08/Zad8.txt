@@ -1,0 +1,2 @@
+Zad 8
+1. C inherits unrelated defaults for hello() from types A and B
